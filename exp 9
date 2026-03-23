@@ -1,0 +1,61 @@
+package neymar;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets; // Import for specifying character encoding
+
+/**
+ * Demonstrates basic file handling operations (writing and reading) in Java.
+ * This improved version uses try-with-resources for automatic resource management,
+ * specifies UTF-8 encoding for better cross-platform compatibility,
+ * and provides more informative error messages.
+ */
+public class neymar {
+
+    private static final String FILENAME = "student.txt"; // Use a constant for the filename for better maintainability
+
+    public static void main(String[] args) {
+        // --- Writing data to file ---
+        // Using try-with-resources to ensure the writer is automatically closed,
+        // even if exceptions occur. This prevents resource leaks.
+        // Using FileWriter with a specified encoding (UTF-8) for consistent behavior across platforms.
+        try (FileWriter fileWriter = new FileWriter(FILENAME, StandardCharsets.UTF_8);
+             BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) { // Wrap FileWriter with BufferedWriter for potentially better performance
+            
+            bufferedWriter.write("Name: Bibin\n");
+            bufferedWriter.write("Department: MECH\n");
+            bufferedWriter.write("University: Karunya Institute\n");
+            
+            System.out.println("Data written to file successfully: " + FILENAME + "\n");
+            
+        } catch (IOException e) {
+            // Provide a more specific error message including the exception details for easier debugging.
+            System.err.println("An error occurred while writing to the file '" + FILENAME + "': " + e.getMessage());
+            // e.printStackTrace(); // Uncomment for full stack trace during development
+        }
+
+        // --- Reading data from file ---
+        // Using try-with-resources for automatic closing of reader and buffered reader.
+        // Specifying UTF-8 encoding for reading to match the writing encoding.
+        System.out.println("Reading data from file: " + FILENAME + ":");
+        try (FileReader fileReader = new FileReader(FILENAME, StandardCharsets.UTF_8);
+             BufferedReader bufferedReader = new BufferedReader(fileReader)) {
+            
+            String line;
+            // Read lines from the file until the end of the file is reached (readLine() returns null).
+            while ((line = bufferedReader.readLine()) != null) {
+                System.out.println(line);
+            }
+            
+        } catch (IOException e) {
+            // Provide a more specific error message for reading operations.
+            System.err.println("An error occurred while reading from the file '" + FILENAME + "': " + e.getMessage());
+            // e.printStackTrace(); // Uncomment for full stack trace during development
+        }
+    }
+}
+
